@@ -1366,9 +1366,9 @@
     var key = "day" + (i + 1);
     var tl = el.querySelector(".tl");
     if (!tl) return;
-    dayMap[key] = { el: el, tl: tl };
+    var originals = Array.prototype.slice.call(tl.querySelectorAll(".tl-item"));
+    dayMap[key] = { el: el, tl: tl, originals: originals };
     // photo UI on original items
-    var originals = tl.querySelectorAll(".tl-item");
     originals.forEach(function(item, j){
       attachPhotoUI(item, key + "-o" + j, false, null, null);
     });
@@ -1396,7 +1396,9 @@
       html += '<div class="tl-title">' + esc(it.title) + '</div>';
       if (it.desc) html += '<div class="tl-desc">' + esc(it.desc) + '</div>';
       node.innerHTML = html;
-      d.tl.appendChild(node);
+      var pos = (typeof it.pos === "number") ? it.pos : d.originals.length;
+      if (pos < d.originals.length) d.tl.insertBefore(node, d.originals[pos]);
+      else d.tl.appendChild(node);
       attachPhotoUI(node, it.id, true, dayKey, it);
     });
   }
@@ -1415,6 +1417,16 @@
     });
     actions.appendChild(pBtn);
     if (isCustom){
+      var upBtn = document.createElement("button");
+      upBtn.type = "button"; upBtn.className = "item-btn";
+      upBtn.textContent = "\u25b2 \uc704\ub85c";
+      upBtn.addEventListener("click", function(){ moveItem(dayKey, itemData, -1); });
+      actions.appendChild(upBtn);
+      var dnBtn = document.createElement("button");
+      dnBtn.type = "button"; dnBtn.className = "item-btn";
+      dnBtn.textContent = "\u25bc \uc544\ub798\ub85c";
+      dnBtn.addEventListener("click", function(){ moveItem(dayKey, itemData, 1); });
+      actions.appendChild(dnBtn);
       var eBtn = document.createElement("button");
       eBtn.type = "button"; eBtn.className = "item-btn";
       eBtn.textContent = "✏️ 수정";
@@ -1441,6 +1453,18 @@
     itemEl.appendChild(actions);
     itemEl.appendChild(grid);
     renderPhotos(itemId);
+  }
+
+  function moveItem(dayKey, it, delta){
+    var d = dayMap[dayKey];
+    if (!d) return;
+    var max = d.originals.length;
+    var cur = (typeof it.pos === "number") ? it.pos : max;
+    var np = Math.max(0, Math.min(max, cur + delta));
+    if (np === cur){ toast(delta < 0 ? "\ub9e8 \uc704\uc608\uc694" : "\ub9e8 \uc544\ub798\uc608\uc694"); return; }
+    it.pos = np;
+    persistItems();
+    renderCustomItems(dayKey);
   }
 
   function renderPhotos(itemId){

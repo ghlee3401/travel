@@ -1,5 +1,5 @@
 /* 동유럽 여행앱 service worker — offline cache-first */
-var CACHE = "trip-app-v1";
+var CACHE = "trip-app-v2";
 var ASSETS = [
   "./",
   "./index.html",
@@ -28,6 +28,22 @@ self.addEventListener("activate", function (e) {
 
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
+  var isPage = e.request.mode === "navigate" || e.request.url.indexOf("index.html") > -1;
+  if (isPage) {
+    // network-first so updates arrive; cache fallback for offline
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        return res;
+      }).catch(function () {
+        return caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+          return hit || caches.match("./index.html");
+        });
+      })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
