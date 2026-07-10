@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="동유럽 여행">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>동유럽 완벽일주 13일 · 여행 일정</title>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --surface:#F8F9FA;
+    --surface-2:#F1F3F4;
+    --ink:#202124;
+    --ink-soft:#5F6368;
+    --ink-faint:#80868B;
+    --line:#E8EAED;
+    --blue:#6B7A85;
+    --blue-tint:#E8F0FE;
+    --red:#EA4335;
+    --red-tint:#FCE8E6;
+    --yellow:#F9AB00;
+    --yellow-tint:#FEF7E0;
+    --green:#1E8E3E;
+    --green-tint:#E6F4EA;
+
+    --hu:#A65449; --hu-tint:#F4EDEA;   /* Hungary -> muted paprika/terracotta */
+    --at:#8F6A2A; --at-tint:#F5F0E6;   /* Austria -> imperial bronze          */
+    --cz:#3E6E7C; --cz-tint:#E9EFF1;   /* Czech   -> bohemian slate-teal      */
+    --kr:#4F7359; --kr-tint:#EDF1ED;   /* Korea   -> celadon green            */
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--surface);
+    font-family: "Google Sans", Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", "Apple SD Gothic Neo", Arial, sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 0 60px;}
+
+  /* ===== Header / cover ===== */
+  .cover{
+    background:var(--bg);
+    padding:28px 22px 22px;
+    border-bottom:1px solid var(--line);
+  }
+  .cover .eyebrow{
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--blue);font-weight:700;margin-bottom:8px;
+  }
+  .cover h1{
+    font-size:24px;line-height:1.32;margin:0 0 14px;
+    font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  }
+  .cover .route{
+    display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;
+  }
+  .cover .route span.city{
+    color:var(--ink);font-weight:600;background:var(--surface-2);
+    padding:3px 9px;border-radius:20px;
+  }
+  .cover .route span.arrow{color:var(--ink-faint);font-size:11px;}
+  .cover .meta{
+    display:flex;gap:18px;font-size:12.5px;color:var(--ink-soft);margin-bottom:16px;
+  }
+  .cover .meta b{color:var(--ink);font-weight:700;}
+
+  /* legend */
+  .legend{display:flex;gap:14px;flex-wrap:wrap;}
+  .legend .lg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);font-weight:500;}
+  .legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+  /* ===== Traveler / flight strip ===== */
+  .ticket-strip{
+    margin:16px 18px 0;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 1px 2px rgba(60,64,67,0.08), 0 1px 3px rgba(60,64,67,0.08);
+  }
+  .ts-block{font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;font-weight:600;}
+  .ts-block b{display:block;font-size:15px;color:var(--ink);font-weight:700;margin-top:3px;letter-spacing:0;text-transform:none;}
+  .ts-flight{text-align:center;font-size:11px;color:var(--blue);font-weight:700;}
+  .ts-flight .plane{font-size:18px;display:block;margin-bottom:2px;}
+
+  /* ===== Section labels ===== */
+  .section-label{
+    margin:30px 18px 12px;
+    font-size:13px;letter-spacing:.02em;
+    color:var(--ink);font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+
+  /* ===== Hotel cards ===== */
+  .hotel-row{margin:0 18px;display:flex;flex-direction:column;gap:10px;}
+  .hotel-card{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:13px 15px;
+    display:flex;justify-content:space-between;align-items:center;
+    gap:10px;
+    box-shadow:0 1px 2px rgba(60,64,67,0.06);
+  }
+  .hotel-card .hc-left{display:flex;flex-direction:column;gap:2px;}
+  .hotel-card .hc-city{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;}
+  .hotel-card .hc-name{font-size:15px;font-weight:700;color:var(--ink);margin-top:1px;}
+  .hotel-card .hc-addr{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+  .hotel-card .hc-hours{font-size:11px;color:var(--ink-soft);margin-top:4px;font-weight:500;}
+  .hotel-card .hc-dates{font-size:12.5px;color:var(--ink-soft);text-align:right;white-space:nowrap;font-weight:600;}
+  .hotel-card .badge-changed{
+    display:inline-block;margin-top:6px;font-size:10px;letter-spacing:.02em;
+    background:var(--at-tint);color:var(--at);padding:3px 8px;border-radius:6px;font-weight:700;
+  }
+
+  .note-line{margin:8px 18px 0;font-size:11px;color:var(--ink-faint);line-height:1.5;}
+
+  /* ===== Prep box (common packing summary) ===== */
+  .prep-box{
+    margin:0 18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;box-shadow:0 1px 2px rgba(60,64,67,0.06);
+  }
+  .prep-box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;}
+  .prep-box li{font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+  .prep-box li b{color:var(--ink);font-weight:700;}
+
+  /* ===== Day accordion ===== */
+  .days{margin:0 18px;display:flex;flex-direction:column;gap:10px;}
+  .day{
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--bg);
+    box-shadow:0 1px 2px rgba(60,64,67,0.06);
+  }
+  .day-head{
+    display:flex;align-items:center;gap:13px;
+    padding:14px 16px;cursor:pointer;user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    background:var(--hu-tint);
+  }
+  .day.at .day-head{background:var(--at-tint);}
+  .day.cz .day-head{background:var(--cz-tint);}
+  .day.kr .day-head{background:var(--kr-tint);}
+  .day-num{
+    font-size:14px;font-weight:800;color:#fff;
+    min-width:32px;height:32px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:9px;background:var(--hu);
+  }
+  .day.at .day-num{background:var(--at);}
+  .day.cz .day-num{background:var(--cz);}
+  .day.kr .day-num{background:var(--kr);}
+  .day-num.flag{font-size:16px;background:transparent !important;}
+  .day-headtext{flex:1;min-width:0;}
+  .day-date{font-size:11px;color:var(--ink-faint);letter-spacing:.02em;font-weight:600;}
+  .day-title{font-size:14.5px;font-weight:700;margin-top:1px;color:var(--ink);}
+  .day-city-tag{
+    font-size:10.5px;padding:4px 10px;border-radius:20px;
+    letter-spacing:.02em;white-space:nowrap;font-weight:700;
+    background:#fff;border:1px solid rgba(0,0,0,0.06);
+  }
+  .tag-hu{color:var(--hu);}
+  .tag-at{color:var(--at);}
+  .tag-cz{color:var(--cz);}
+  .tag-kr{color:var(--kr);}
+  .chev{
+    font-size:12px;color:var(--ink-faint);transition:transform .25s ease;
+  }
+  summary.day-head{list-style:none;}
+  summary.day-head::-webkit-details-marker{display:none;}
+  summary.day-head::marker{content:"";}
+  details.day[open] .chev{transform:rotate(180deg);color:var(--blue);}
+  .day-body{
+    overflow:hidden;
+    border-top:1px solid var(--line);
+  }
+  details.day[open] .day-body-inner{animation:bodyIn .28s ease;}
+  @keyframes bodyIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+  .day-body-inner{padding:14px 16px 18px;background:var(--surface);}
+
+  .tl{position:relative;padding-left:22px;}
+  .tl::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--hu);border-radius:2px;}
+  .day.at .tl::before{background:var(--at);}
+  .day.cz .tl::before{background:var(--cz);}
+  .day.kr .tl::before{background:var(--kr);}
+  .tl-item{position:relative;padding-bottom:16px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-22px;top:3px;width:10px;height:10px;border-radius:50%;
+    background:var(--hu);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--hu);
+  }
+  .day.at .tl-item::before{background:var(--at);box-shadow:0 0 0 1px var(--at);}
+  .day.cz .tl-item::before{background:var(--cz);box-shadow:0 0 0 1px var(--cz);}
+  .day.kr .tl-item::before{background:var(--kr);box-shadow:0 0 0 1px var(--kr);}
+  .tl-item.est::before{background:var(--bg);box-shadow:0 0 0 1px var(--hu);}
+  .day.at .tl-item.est::before{background:var(--bg);box-shadow:0 0 0 1px var(--at);}
+  .day.cz .tl-item.est::before{background:var(--bg);box-shadow:0 0 0 1px var(--cz);}
+  .day.kr .tl-item.est::before{background:var(--bg);box-shadow:0 0 0 1px var(--kr);}
+  .tl-time{
+    font-size:12px;color:var(--hu);font-weight:700;font-variant-numeric:tabular-nums;
+    margin-bottom:2px;
+  }
+  .day.at .tl-item:not(.est) .tl-time{color:var(--at);}
+  .day.cz .tl-item:not(.est) .tl-time{color:var(--cz);}
+  .day.kr .tl-item:not(.est) .tl-time{color:var(--kr);}
+  .tl-item.est .tl-time{color:var(--ink-soft);}
+  .tl-time .est-tag{font-size:9px;color:var(--ink-faint);font-weight:700;margin-left:5px;letter-spacing:.02em;background:var(--surface-2);padding:1px 6px;border-radius:8px;}
+  .tl-title{font-size:14px;font-weight:700;margin-bottom:3px;color:var(--ink);}
+  .tl-desc{font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+  .tl-desc .hl{color:var(--ink);font-weight:700;}
+  .tl-note{
+    margin-top:7px;font-size:11.5px;color:var(--ink-soft);
+    background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--hu);
+    padding:8px 10px;border-radius:6px;line-height:1.55;
+  }
+  .day.at .tl-note{border-left-color:var(--at);}
+  .day.cz .tl-note{border-left-color:var(--cz);}
+  .day.kr .tl-note{border-left-color:var(--kr);}
+
+  footer{
+    text-align:center;font-size:11px;color:var(--ink-faint);margin-top:32px;padding:0 24px;line-height:1.7;
+  }
+
+  ::-webkit-scrollbar{width:0;}
+
+  /* ===== App features: custom items & photos ===== */
+  .add-item-btn{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;margin-top:14px;padding:10px 0;
+    background:var(--bg);border:1.5px dashed var(--line);border-radius:10px;
+    font-size:12.5px;font-weight:700;color:var(--ink-soft);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    font-family:inherit;
+  }
+  .add-item-btn:active{background:var(--surface-2);}
+  .tl-item.custom .tl-title::after{
+    content:"내가 추가";font-size:9px;color:var(--blue);font-weight:700;
+    background:var(--blue-tint);padding:2px 6px;border-radius:8px;margin-left:6px;
+    vertical-align:1px;
+  }
+  .item-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .item-btn{
+    font-size:11px;font-weight:700;color:var(--ink-soft);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;
+    padding:5px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    font-family:inherit;
+  }
+  .item-btn:active{background:var(--surface-2);}
+  .item-btn.danger{color:var(--red);}
+  .photo-grid{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .photo-grid img{
+    width:64px;height:64px;object-fit:cover;border-radius:8px;
+    border:1px solid var(--line);cursor:pointer;display:block;
+  }
+  /* modal */
+  .app-modal-bg{
+    position:fixed;inset:0;background:rgba(32,33,36,0.5);z-index:100;
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .app-modal-bg.show{display:flex;}
+  .app-modal{
+    background:var(--bg);width:100%;max-width:520px;
+    border-radius:18px 18px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 20px rgba(0,0,0,0.15);
+  }
+  .app-modal h3{margin:0 0 14px;font-size:16px;font-weight:700;color:var(--ink);}
+  .app-modal label{display:block;font-size:11px;font-weight:700;color:var(--ink-faint);margin:12px 0 4px;letter-spacing:.04em;}
+  .app-modal input,.app-modal textarea{
+    width:100%;box-sizing:border-box;font-family:inherit;
+    font-size:14px;color:var(--ink);background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;
+  }
+  .app-modal input:focus,.app-modal textarea:focus{border-color:var(--blue);}
+  .app-modal textarea{resize:none;min-height:70px;}
+  .app-modal .modal-btns{display:flex;gap:8px;margin-top:18px;}
+  .app-modal .modal-btns button{
+    flex:1;padding:12px 0;border-radius:10px;font-size:14px;font-weight:700;
+    cursor:pointer;font-family:inherit;border:1px solid var(--line);
+  }
+  .btn-cancel{background:var(--bg);color:var(--ink-soft);}
+  .btn-save{background:var(--ink);color:#fff;border-color:var(--ink) !important;}
+  /* photo viewer */
+  .photo-viewer{
+    position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:110;
+    display:none;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .photo-viewer.show{display:flex;}
+  .photo-viewer img{max-width:100%;max-height:80vh;object-fit:contain;}
+  .photo-viewer .pv-btns{display:flex;gap:10px;margin-top:16px;}
+  .photo-viewer button{
+    font-size:13px;font-weight:700;padding:10px 20px;border-radius:10px;
+    border:1px solid rgba(255,255,255,0.3);background:transparent;color:#fff;
+    cursor:pointer;font-family:inherit;
+  }
+  .photo-viewer button.pv-del{color:#ff8a80;border-color:rgba(255,138,128,0.4);}
+  /* backup row */
+  .backup-row{margin:24px 18px 0;display:flex;gap:8px;}
+  .backup-row button{
+    flex:1;padding:11px 0;font-size:12px;font-weight:700;color:var(--ink-soft);
+    background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;
+  }
+  .app-toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;
+    padding:10px 18px;border-radius:20px;z-index:120;opacity:0;
+    transition:opacity .25s ease;pointer-events:none;white-space:nowrap;
+  }
+  .app-toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="cover">
+    <div class="eyebrow">Kyowon Tour · EEW402260711KE02</div>
+    <h1>동유럽 완벽일주<br>체코 · 오스트리아 · 헝가리</h1>
+    <div class="route">
+      <span class="city">인천</span><span class="arrow">›</span>
+      <span class="city">부다페스트</span><span class="arrow">›</span>
+      <span class="city">비엔나</span><span class="arrow">›</span>
+      <span class="city">잘츠부르크</span><span class="arrow">›</span>
+      <span class="city">체스키크룸로프</span><span class="arrow">›</span>
+      <span class="city">프라하</span><span class="arrow">›</span>
+      <span class="city">인천</span>
+    </div>
+    <div class="meta">
+      <div><b>2026.07.11</b> ~ <b>07.23</b></div>
+      <div><b>13일</b> · 대한항공</div>
+    </div>
+    <div class="legend">
+      <div class="lg-item"><span class="dot" style="background:var(--hu)"></span>헝가리</div>
+      <div class="lg-item"><span class="dot" style="background:var(--at)"></span>오스트리아</div>
+      <div class="lg-item"><span class="dot" style="background:var(--cz)"></span>체코</div>
+      <div class="lg-item"><span class="dot" style="background:var(--kr)"></span>대한민국</div>
+    </div>
+  </div>
+
+  <div class="ticket-strip">
+    <div class="ts-block">Passengers<b>이경훈 · 최신혜</b></div>
+    <div class="ts-flight"><span class="plane">✈</span>KE963 / KE970</div>
+    <div class="ts-block" style="text-align:right">Seats<b>2등석 · 2인</b></div>
+  </div>
+
+  <div class="section-label">숙소 (호텔 4곳)</div>
+  <div class="hotel-row">
+    <div class="hotel-card">
+      <div class="hc-left">
+        <div class="hc-city">Budapest 🇭🇺</div>
+        <div class="hc-name">Hotel Bristol Budapest ★★★★</div>
+        <div class="hc-addr">Kenyérmező u. 4, 1081 · +36-1-7991100</div>
+        <div class="hc-hours">체크인 15:00 · 체크아웃 10:00 · 조식 평일 06:30–10:30 / 주말 07:00–11:00</div>
+      </div>
+      <div class="hc-dates">7/11 → 7/14<br>(3박)</div>
+    </div>
+    <div class="hotel-card at">
+      <div class="hc-left">
+        <div class="hc-city">Vienna 🇦🇹</div>
+        <div class="hc-name">Zeitgeist Vienna Hauptbahnhof ★★★★</div>
+        <div class="hc-addr">Sonnwendgasse 15, 1100 Wien · +43-1-90265</div>
+        <div class="hc-hours">체크인 15:00 · 체크아웃 12:00 · 조식 매일 06:00–10:00</div>
+      </div>
+      <div class="hc-dates">7/14 → 7/16<br>(2박)</div>
+    </div>
+    <div class="hotel-card at">
+      <div class="hc-left">
+        <div class="hc-city">Salzburg 🇦🇹</div>
+        <div class="hc-name">Austria Trend Europa Salzburg ★★★★</div>
+        <div class="hc-addr">Rainerstraße 31, 5020 · +43-662-88993</div>
+        <div class="hc-hours">체크인 15:00 · 체크아웃 12:00 · 조식 평일 06:30–10:30 / 주말 06:30–11:00</div>
+      </div>
+      <div class="hc-dates">7/16 → 7/18<br>(2박)</div>
+    </div>
+    <div class="hotel-card cz changed">
+      <div class="hc-left">
+        <div class="hc-city">Prague 🇨🇿</div>
+        <div class="hc-name">Grandium Hotel Prague</div>
+        <div class="hc-addr">Politických vězňů 913/12 · +420-234-100-111</div>
+        <div class="hc-hours">체크인 15:00 · 체크아웃 11:00 · 조식 매일 06:30–10:30</div>
+        <span class="badge-changed">변경됨 · Archibald → Grandium</span>
+      </div>
+      <div class="hc-dates">7/18 → 7/22<br>(4박)</div>
+    </div>
+  </div>
+  <div class="note-line">※ 체크인/체크아웃·조식시간은 각 호텔 공식 정보 기준이며, 현지 사정에 따라 달라질 수 있어요.</div>
+  <div class="note-line">※ 4개 도시 모두 시티택스(관광세)는 숙박료에 미포함 — 체크인/아웃 시 현지 현금으로 각 호텔에 별도 지불해요.</div>
+
+  <div class="section-label">일정 (날짜별로 눌러서 펼치기)</div>
+  <div class="note-line" style="margin-top:0;margin-bottom:10px;">● 확정 시각(바우처 기재) · ◌ 예상 시각(이동시간 감안) · 🌡️ 날씨는 7/6 AccuWeather 기준 실제 예보예요. 부다페스트(1~3일차)는 비교적 신뢰도가 있지만, 10일 이상 남은 잘츠부르크·프라하 구간(6일차~)은 예보가 계속 바뀌는 범위라 참고만 하시고 출발 며칠 전 앱으로 꼭 재확인하세요.</div>
+  <div class="days">
+<details class="day hu" name="days">
+  <summary class="day-head">
+    <div class="day-num">01</div>
+    <div class="day-headtext">
+      <div class="day-date">7/11 (토) · ☀️29°/19°</div>
+      <div class="day-title">인천 → 부다페스트</div>
+    </div>
+    <div class="day-city-tag tag-hu">헝가리</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">☀️ 맑음 · 낮 29° · 밤 19°</div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">08:00</div>
+          <div class="tl-title">집에서 출발</div>
+          <div class="tl-desc">서정마을 정류장으로 이동</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">08:30</div>
+          <div class="tl-title">서정마을에서 공항버스 3200번 탑승</div>
+          <div class="tl-desc"><span class='hl'>3200번</span> 공항버스(고양↔인천공항) · 인천공항 방면 2인 (성인 카드 8,500원 / 현금 9,000원)</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">09:45<span class="est-tag">예상</span></div>
+          <div class="tl-title">인천공항 제2여객터미널(T2) 도착 (예상)</div>
+          <div class="tl-desc">서정마을입구→인천공항 약 60~80분 · 대한항공은 T2 출발이니 T2에서 하차 (버스는 T1 먼저 정차)</div>
+          <div class="tl-note">교통상황에 따라 지연될 수 있으니 여유있게</div>
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">12:45</div>
+          <div class="tl-title">인천공항 출발</div>
+          <div class="tl-desc"><span class='hl'>KE963</span> 대한항공 · 인천(ICN) 제2여객터미널(T2) → 부다페스트(BUD) · 비행시간 약 12시간 20분</div>
+          <div class="tl-note">탑승 3시간 전 도착 권장 (버스 09:45경 도착 예정이라 여유 있음)</div>
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">17:55</div>
+          <div class="tl-title">부다페스트 국제공항 착륙</div>
+          <div class="tl-desc">현지시각 기준 도착</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">18:35<span class="est-tag">예상</span></div>
+          <div class="tl-title">입국심사 · 수하물 수취 완료 (예상)</div>
+          <div class="tl-desc">입국심사~짐 찾기까지 통상 30~40분 소요 예상</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">18:40</div>
+          <div class="tl-title">픽업 기사 미팅</div>
+          <div class="tl-desc">입국장에서 이름 피켓 든 기사 확인 (최대 10분 대기)</div>
+          <div class="tl-note">현지 담당: MasilCRW(마실CBUD) +36 30 622 4391 · 미팅 실패 시 한국콜센터 (82)070-8656-8288 / 카톡 whbcenter · 기사 대기시간은 랜딩 후 최대 1시간30분</div>
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">19:15<span class="est-tag">예상</span></div>
+          <div class="tl-title">호텔 도착 (예상)</div>
+          <div class="tl-desc">공항→호텔 전용차량 이동, 약 30~40분 소요 예상</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">19:30</div>
+          <div class="tl-title">Hotel Bristol Budapest 체크인</div>
+          <div class="tl-desc">체크인 가능 시각은 15:00부터. 저녁은 자유식 (석식 불포함)</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day hu" name="days">
+  <summary class="day-head">
+    <div class="day-num">02</div>
+    <div class="day-headtext">
+      <div class="day-date">7/12 (일) · ☀️30°/19°</div>
+      <div class="day-title">부다페스트 자유관광 + 야경투어</div>
+    </div>
+    <div class="day-city-tag tag-hu">헝가리</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">☀️ 맑음 · 낮 30° · 밤 19°</div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">07:00-11:00</div>
+          <div class="tl-title">호텔 조식 (일요일)</div>
+          <div class="tl-desc">Hotel Bristol Budapest 1층 윈터가든, 주말은 07:00~11:00 운영</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">오전~오후</div>
+          <div class="tl-title">부다페스트 자유관광</div>
+          <div class="tl-desc">국회의사당 · 마차시성당 · 어부의 요새 · 성 이슈트반 대성당</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">저녁(미정)</div>
+          <div class="tl-title">부다페스트 야경투어 (약 3시간)</div>
+          <div class="tl-desc">이슈트반대성당 → Deák Ferenc 광장 → 세체니·엘리자베스·자유의다리 → 겔레르트언덕 → 마차시성당 조망 → 어부의요새 → 부다왕궁 → 국회의사당 → Deák Ferenc tér역 하차</div>
+          <div class="tl-note">집결지: 성 이슈트반 대성당 정문 앞 계단 · 정확한 미팅시간은 투어 전날 카톡으로 공지 (동절기 16~18:30 / 하절기 18:00~20:45 사이) · 차량비 1인당 10유로 별도</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day hu" name="days">
+  <summary class="day-head">
+    <div class="day-num">03</div>
+    <div class="day-headtext">
+      <div class="day-date">7/13 (월) · ☁️31°/20°</div>
+      <div class="day-title">부다페스트 자유관광</div>
+    </div>
+    <div class="day-city-tag tag-hu">헝가리</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">☁️ 흐림 · 낮 31° · 밤 20°</div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:30-10:30</div>
+          <div class="tl-title">호텔 조식 (평일)</div>
+          <div class="tl-desc">Hotel Bristol Budapest</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">이후 종일</div>
+          <div class="tl-title">자유일정</div>
+          <div class="tl-desc">겔레르트 언덕·온천 · 성 이슈트반 성당 · 바찌거리 · 영웅광장 등</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day at" name="days">
+  <summary class="day-head">
+    <div class="day-num">04</div>
+    <div class="day-headtext">
+      <div class="day-date">7/14 (화) · ☁️28°/17°</div>
+      <div class="day-title">부다페스트 → 비엔나 · 저녁 콘서트</div>
+    </div>
+    <div class="day-city-tag tag-at">오스트리아</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">☁️ 흐림 · 낮 28° · 밤 17°<br><span style='font-size:11px;'>(오전 부다페스트는 맑고 30°로 더 더워요)</span></div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:30-08:30</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">이동일이라 여유있게 일찍 조식 권장 (조식 06:30~10:30 운영)</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">09:30<span class="est-tag">예상</span></div>
+          <div class="tl-title">체크아웃 (예상)</div>
+          <div class="tl-desc">짐은 체크아웃 후 프론트에 잠시 보관 가능</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">10:10<span class="est-tag">예상</span></div>
+          <div class="tl-title">호텔 출발 → 켈레티역 (예상)</div>
+          <div class="tl-desc">Hotel Bristol Budapest는 켈레티역(Keleti)에서 도보 약 7분 거리</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">10:15</div>
+          <div class="tl-title">플랫폼 확인</div>
+          <div class="tl-desc">열차 탑승 최소 15분 전까지 도착 권장</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">10:30</div>
+          <div class="tl-title">부다페스트 켈레티역 출발</div>
+          <div class="tl-desc"><span class='hl'>EC142</span> 2등석 · 좌석지정 415호차 32·34번 (2인)</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">13:20</div>
+          <div class="tl-title">비엔나 중앙역(Wien Hbf) 도착</div>
+          <div class="tl-desc">소요시간 약 2시간 50분</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">13:35<span class="est-tag">예상</span></div>
+          <div class="tl-title">호텔 도착 (예상)</div>
+          <div class="tl-desc">Zeitgeist Vienna Hauptbahnhof는 중앙역에서 도보 약 5분</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">15:00</div>
+          <div class="tl-title">Zeitgeist Vienna Hauptbahnhof 체크인</div>
+          <div class="tl-desc">체크인 15:00부터 가능, 이른 도착 시 짐 보관 후 자유일정</div>
+          <div class="tl-note">추천: 호프부르크왕궁 · 케른트너 거리 · 슈테판 대성당 · 비엔나 오페라하우스</div>
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">19:45<span class="est-tag">예상</span></div>
+          <div class="tl-title">저녁 식사 후 콘서트장 이동 (예상)</div>
+          <div class="tl-desc">페터스교회로 이동 · 호텔(Hauptbahnhof)에서 출발 시 U1 슈테판플라츠 하차 후 도보 약 20~25분</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">20:30</div>
+          <div class="tl-title">클래식 앙상블 콘서트 🎻</div>
+          <div class="tl-desc">성 베드로 교회(Peterskirche) · <span class='hl'>Classic Ensemble Vienna</span> · 교회 앞쪽 좌석 2인</div>
+          <div class="tl-note">장소: Peterskirche, Petersplatz, 1010 Wien (슈테판 대성당에서 도보 약 5분) · 예약번호 BWP033037 · 공연 20~30분 전 도착 권장 · 다음날 08:50 투어 집결이니 무리 없게</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day at" name="days">
+  <summary class="day-head">
+    <div class="day-num">05</div>
+    <div class="day-headtext">
+      <div class="day-date">7/15 (수) · ☁️28°/17°</div>
+      <div class="day-title">비엔나 시내 전일 가이드투어</div>
+    </div>
+    <div class="day-city-tag tag-at">오스트리아</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">☁️ 흐려짐 · 낮 28° · 밤 17°</div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:00-07:30</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">집결시간 08:50 전에 여유있게 (조식 06:00~10:00 운영)</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">08:00<span class="est-tag">예상</span></div>
+          <div class="tl-title">호텔 출발 (예상)</div>
+          <div class="tl-desc">숙소 → Schwedenplatz역까지 지하철 이동 약 30~40분 예상 (U1 환승 포함)</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">08:50</div>
+          <div class="tl-title">집결</div>
+          <div class="tl-desc">U1·U4 Schwedenplatz역 지하1층 환승구간, 빨강 전광판 SERVICE POINT 앞</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">09:00-17:00</div>
+          <div class="tl-title">비엔나 전일 가이드투어</div>
+          <div class="tl-desc">쇤브룬 궁전(내부+정원) → 구시가지 성 슈테판 대성당 → 호프부르크 왕궁 → 페스트 탑 → 벨베데레 갤러리(클림트·에곤쉴레 작품 설명)</div>
+          <div class="tl-note">포함: 한국인 가이드 · 불포함: 쇤브룬+벨베데레 상궁 통합 입장료 성인 €51/인(3/27 인상, 현금만) · 개인 3.5mm 유선이어폰 필요(현지 자판기 €10 / 가이드 사전신청 €3) · 4인 미만시 1인당 €15 추가</div>
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">17:00 이후</div>
+          <div class="tl-title">투어 종료 후 자유관광</div>
+          <div class="tl-desc">미술사박물관 · 자연사박물관 등</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day at" name="days">
+  <summary class="day-head">
+    <div class="day-num">06</div>
+    <div class="day-headtext">
+      <div class="day-date">7/16 (목) · ⛅26°/11°</div>
+      <div class="day-title">비엔나 → 잘츠부르크</div>
+    </div>
+    <div class="day-city-tag tag-at">오스트리아</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">⛅ 구름 조금 · 낮 26° · 밤 11°<br><span style='font-size:11px;'>(오전 비엔나는 27°/15°로 더 따뜻해요)</span></div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:00-08:30</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">이동일이라 여유있게 (조식 06:00~10:00 운영)</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">09:30<span class="est-tag">예상</span></div>
+          <div class="tl-title">체크아웃 (예상)</div>
+          <div class="tl-desc">체크아웃은 12:00까지 가능하지만 열차 시간 고려해 여유있게</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">10:10<span class="est-tag">예상</span></div>
+          <div class="tl-title">호텔 출발 → 비엔나 중앙역 (예상)</div>
+          <div class="tl-desc">Zeitgeist Vienna Hauptbahnhof는 중앙역과 약 300m, 도보 5분 거리</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">10:15</div>
+          <div class="tl-title">플랫폼 확인</div>
+          <div class="tl-desc">열차 탑승 최소 15분 전까지 도착 권장</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">10:28</div>
+          <div class="tl-title">비엔나 중앙역 출발</div>
+          <div class="tl-desc"><span class='hl'>Railjet RJX 13470</span> 2등석 · 좌석지정 34호차 91·93번 (2인)</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">12:53</div>
+          <div class="tl-title">잘츠부르크 중앙역(HBF) 도착</div>
+          <div class="tl-desc">소요시간 약 2시간 25분</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">13:10<span class="est-tag">예상</span></div>
+          <div class="tl-title">호텔 도착 (예상)</div>
+          <div class="tl-desc">Austria Trend Europa Salzburg는 잘츠부르크 중앙역 바로 맞은편, 도보 3분</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">15:00</div>
+          <div class="tl-title">Austria Trend Europa Salzburg 체크인</div>
+          <div class="tl-desc">체크인 15:00부터 가능, 이른 도착 시 짐 보관 후 자유관광</div>
+          <div class="tl-note">추천: 게트라이데거리 · 미라벨 정원 · 호엔잘츠부르크 성</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day at" name="days">
+  <summary class="day-head">
+    <div class="day-num">07</div>
+    <div class="day-headtext">
+      <div class="day-date">7/17 (금) · ⛅26°/11°</div>
+      <div class="day-title">잘츠부르크 자유관광</div>
+    </div>
+    <div class="day-city-tag tag-at">오스트리아</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">⛅ 구름 조금 · 낮 26° · 밤 11°</div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:30-10:30</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">Austria Trend Europa Salzburg</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">이후 종일</div>
+          <div class="tl-title">자유일정 (근교 추천)</div>
+          <div class="tl-desc">모차르트 어머니 생가가 있는 <span class='hl'>장크트길겐</span> 또는 '잘츠캄머구트의 진주' <span class='hl'>할슈타트</span></div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day cz" name="days">
+  <summary class="day-head">
+    <div class="day-num">08</div>
+    <div class="day-headtext">
+      <div class="day-date">7/18 (토) · ☁️26°/16°</div>
+      <div class="day-title">잘츠부르크 → 체스키크룸로프 → 프라하</div>
+    </div>
+    <div class="day-city-tag tag-cz">체코</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">☁️ 흐림 · 낮 26° · 밤 16°<br><span style='font-size:11px;'>(오전 잘츠부르크는 25°/10°로 더 선선해요)</span></div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:30-08:00</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">셔틀 탑승이 이르니 일찍 (조식 주말 06:30~11:00 운영)</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">08:30<span class="est-tag">예상</span></div>
+          <div class="tl-title">체크아웃 완료 (예상)</div>
+          <div class="tl-desc">버스 탑승 최소 15분 전까지 체크아웃 완료 필요</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">08:45<span class="est-tag">예상</span></div>
+          <div class="tl-title">호텔 앞 대기 (예상)</div>
+          <div class="tl-desc">CK셔틀은 출발 도시 호텔 앞에서 미팅 및 탑승</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">08:55</div>
+          <div class="tl-title">잘츠부르크 출발 (CK셔틀)</div>
+          <div class="tl-desc">Austria Trend Europa Salzburg 호텔 앞 → 체스키크룸로프로 이동</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">11:30<span class="est-tag">예상</span></div>
+          <div class="tl-title">체스키크룸로프 도착 (예상)</div>
+          <div class="tl-desc">이동시간 약 2시간30분~3시간 예상</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">도착 후 자유시간</div>
+          <div class="tl-title">체스키크룸로프 관광 (3~4시간)</div>
+          <div class="tl-desc">동화속 구시가지 · 이발사의 다리 · 체스키크룸로프 성 · 에곤쉴레 미술관</div>
+          <div class="tl-note">짐은 셔틀 차량에 보관 가능</div>
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">17:15</div>
+          <div class="tl-title">체스키크룸로프 출발</div>
+          <div class="tl-desc">약 3시간 소요, 프라하로 이동</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">20:15<span class="est-tag">예상</span></div>
+          <div class="tl-title">프라하 도착 (예상)</div>
+          <div class="tl-desc">Grandium Hotel Prague 앞 하차</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">체크인</div>
+          <div class="tl-title">Grandium Hotel Prague 체크인</div>
+          <div class="tl-desc">저녁 식사 및 자유관광 (석식 자유식)</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day cz" name="days">
+  <summary class="day-head">
+    <div class="day-num">09</div>
+    <div class="day-headtext">
+      <div class="day-date">7/19 (일) · ⛈️26°/15°</div>
+      <div class="day-title">프라하 시내 오전 가이드투어</div>
+    </div>
+    <div class="day-city-tag tag-cz">체코</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">⛈️ 국지성 소나기·뇌우 가능 · 낮 26° · 밤 15°</div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:30-08:00</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">09:00 집결에 맞춰 일찍 (조식 06:30~10:30 운영)</div>
+          
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">08:35<span class="est-tag">예상</span></div>
+          <div class="tl-title">호텔 출발 (예상)</div>
+          <div class="tl-desc">Grandium Hotel Prague → 구시가지 광장까지 도보 약 15~20분 예상</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">09:00</div>
+          <div class="tl-title">집결</div>
+          <div class="tl-desc">구시가지 광장(Old Town Square) 얀후스 동상 앞 Pamatnik Jana Husa</div>
+          <div class="tl-note">기재된 시간은 출발시간, 10~15분 전 도착해 가이드와 바우처 확인 필요. 지각 시 대기없이 출발</div>
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">09:00-13:30</div>
+          <div class="tl-title">프라하 오전 가이드투어</div>
+          <div class="tl-desc">구시가광장 → 틴성모교회 → 니콜라스성당 → 골츠킨스키궁전 → 천문시계 → 하벨시장 → 바츨라프광장 → 프라하성(비투스대성당·구왕궁·이르지성당·황금소로) → 까를교</div>
+          <div class="tl-note">포함: 한국인 가이드+무선수신기 · 불포함: 프라하성 입장료 450Kč · 개인 3.5mm 이어폰 필수 · 교통권(1일권 권장)</div>
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">13:30 이후</div>
+          <div class="tl-title">자유관광</div>
+          <div class="tl-desc">국립박물관 등</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day cz" name="days">
+  <summary class="day-head">
+    <div class="day-num">10</div>
+    <div class="day-headtext">
+      <div class="day-date">7/20 (월) · ☀️26°/12°</div>
+      <div class="day-title">프라하 자유관광</div>
+    </div>
+    <div class="day-city-tag tag-cz">체코</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">☀️ 대체로 맑음 · 낮 26° · 밤 12°</div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:30-10:30</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">Grandium Hotel Prague</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">이후 종일</div>
+          <div class="tl-title">자유일정</div>
+          <div class="tl-desc">바츨라프 광장 · 화약탑 · 구시가지 · 까를교 · 천문시계탑 · 하벨시장</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day cz" name="days">
+  <summary class="day-head">
+    <div class="day-num">11</div>
+    <div class="day-headtext">
+      <div class="day-date">7/21 (화) · ☁️22°/11°</div>
+      <div class="day-title">프라하 자유관광</div>
+    </div>
+    <div class="day-city-tag tag-cz">체코</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">☁️ 흐려짐 · 낮 22° · 밤 11°<br><span style='font-size:11px;'>(다른 날보다 선선한 날이에요)</span></div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:30-10:30</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">Grandium Hotel Prague</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">이후 종일</div>
+          <div class="tl-title">자유일정</div>
+          <div class="tl-desc">바츨라프 광장 · 틴성모교회 · 프라하 국립극장 등 못다한 시내 관광</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day cz" name="days">
+  <summary class="day-head">
+    <div class="day-num">12</div>
+    <div class="day-headtext">
+      <div class="day-date">7/22 (수) · ⛈️26°/15°</div>
+      <div class="day-title">프라하 → 인천 출발</div>
+    </div>
+    <div class="day-city-tag tag-cz">체코</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌡️ 날씨 예보 (AccuWeather, 7/6 기준)</div>
+          <div class="tl-desc">⛈️ 국지성 소나기·뇌우 가능 · 낮 26° · 밤 15°</div>
+        </div>
+        
+        <div class="tl-item ">
+          <div class="tl-time">06:30-10:30</div>
+          <div class="tl-title">호텔 조식</div>
+          <div class="tl-desc">Grandium Hotel Prague, 마지막 조식</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">11:00</div>
+          <div class="tl-title">체크아웃</div>
+          <div class="tl-desc">공식 체크아웃 시각. 짐은 프론트에 맡기고 자유관광 가능</div>
+          <div class="tl-note">체크아웃 후 샌딩(15:05)까지 약 4시간, 근처 쇼핑·자유일정 추천</div>
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">11:00-15:00</div>
+          <div class="tl-title">자유관광 및 쇼핑</div>
+          <div class="tl-desc">못다한 프라하 자유일정</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">15:05</div>
+          <div class="tl-title">호텔 로비 샌딩차량 미팅</div>
+          <div class="tl-desc">Grandium Hotel Prague 로비에서 공항으로 이동</div>
+          <div class="tl-note">현지 담당자: TVT(마실프라하) +420-736-287-704 · 못 만났을 경우 한국콜센터 (82)070-8656-8288 / 카톡 whbcenter</div>
+        </div>
+        <div class="tl-item est">
+          <div class="tl-time">15:45<span class="est-tag">예상</span></div>
+          <div class="tl-title">공항 도착 (예상)</div>
+          <div class="tl-desc">호텔→프라하 국제공항 차량 이동 약 30~40분 예상, 수속 여유있게</div>
+          
+        </div>
+        <div class="tl-item ">
+          <div class="tl-time">19:05</div>
+          <div class="tl-title">프라하 국제공항 출발</div>
+          <div class="tl-desc"><span class='hl'>KE970</span> 프라하(PRG) → 인천(ICN), 비행시간 약 11시간 15분</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day kr" name="days">
+  <summary class="day-head">
+    <div class="day-num">13</div>
+    <div class="day-headtext">
+      <div class="day-date">7/23 (목)</div>
+      <div class="day-title">인천 도착</div>
+    </div>
+    <div class="day-city-tag tag-kr">대한민국</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        
+        <div class="tl-item ">
+          <div class="tl-time">13:20</div>
+          <div class="tl-title">인천 국제공항 도착</div>
+          <div class="tl-desc">13일간의 동유럽 여행 종료 🎉</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+  </div>
+
+  <div class="section-label">여름 준비물 & 현지 가이드</div>
+  <div class="prep-box">
+    <ul>
+      <li><b>⚠️ 현재 폭염 경보 중</b> — 유럽 전역 이상고온으로 헝가리(부다페스트) 주황경보, 오스트리아(비엔나·잘츠부르크) 황색경보가 떠 있어요(7/6 기준). 물 자주 마시고 한낮(12~16시)엔 야외활동을 줄이는 게 좋아요. 예보는 계속 바뀌니 출발 전 다시 확인하세요</li>
+      <li><b>화폐 3종 주의</b> — 헝가리 포린트(HUF), 오스트리아·독일 유로(EUR), 체코 코루나(CZK). 유로 안 통하는 나라 2곳(헝가리·체코)이니 국경 넘기 전 소액씩 환전 추천</li>
+      <li><b>날씨</b> — 낮 25~35도로 덥지만 저녁엔 선선해요(특히 잘츠부르크). 반팔 위주 + 얇은 가디건 하나</li>
+      <li><b>우산/우비</b> — 오스트리아·체코는 여름 소나기가 잦은 편(잘츠부르크는 특히 비 많은 도시로 유명해요), 헝가리도 오후 뇌우 가능</li>
+      <li><b>자외선 차단제 · 모자 · 선글라스</b> — 광장·다리 위 땡볕 노출 시간이 길어요</li>
+      <li><b>편한 신발</b> — 자갈길·돌길이 많아 도보 이동량이 상당해요</li>
+      <li><b>전원 어댑터</b> — 유럽 표준 Type C/F, 220V로 한국 전자제품 그대로 사용 가능 (변압기 불필요, 플러그 모양만 다름)</li>
+      <li><b>데이터 로밍/유심</b> — 각 도시 교통앱(BudapestGO · WienMobil · SalzburgMobil · PID Lítačka) 쓰려면 필요해요</li>
+      <li><b>3.5mm 유선 이어폰</b> — 비엔나·프라하 가이드투어 수신기용 (현지 구매도 가능)</li>
+      <li><b>보조배터리 · 여권 사본 · 여행자보험 정보</b> — 사진으로도 미리 백업해두면 좋아요</li>
+    </ul>
+  </div>
+  <div class="note-line" style="margin-top:8px;">아래 국가를 눌러 대중교통 이용법과 현지 꿀팁을 확인하세요.</div>
+  <div class="days">
+<details class="day hu" name="guides">
+  <summary class="day-head">
+    <div class="day-num flag">🇭🇺</div>
+    <div class="day-headtext">
+      <div class="day-date">부다페스트</div>
+      <div class="day-title">헝가리</div>
+    </div>
+    <div class="day-city-tag tag-hu">BKK</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌤️ 날씨 & 준비물</div>
+          <div class="tl-desc">7월 낮 최고 27~35도로 뜨겁고 습도는 낮은 편이에요. 오후 소나기·뇌우가 가끔 있으니 접이식 우산 하나는 챙기세요. 화폐는 포린트(HUF), 유로 직접 사용은 안 돼요.</div>
+          
+        </div>
+        <div class="tl-item">
+          <div class="tl-title">🚊 대중교통 이용법 (BKK)</div>
+          <div class="tl-desc">1회권 500Ft(환승불가) · 30분권 600Ft · 90분권 850Ft · 24시간권 2,750Ft · 72시간권 5,750Ft. 지하철역·정류장 자동판매기에서 종이 티켓을 사거나, <span class='hl'>BudapestGO</span> 앱을 다운로드해서 바로 구매할 수 있어요.</div>
+          <div class="tl-note">⚠️ 검표 필수! 종이 1회권은 지하철은 개찰구 통과 '전', 트램·버스는 탑승 '직후' 주황색 펀칭기에 넣어 찍어야 해요. <span class='hl'>BudapestGO</span> 앱 이용 시엔 탑승 전 차량 외부 QR코드를 반드시 스캔(탑승 후 스캔은 무효). 24·72시간권은 펀칭 없이 소지만 하면 OK. 검표원이 수시로 순찰하며 적발 시 현장 벌금 12,000Ft.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-title">💡 현지 꿀팁</div>
+          <div class="tl-desc">굴라시·랑고시(튀김빵)·파프리카 요리 추천. 세첸이·겔레르트 온천은 저녁 시간대가 여유로워요. 야경투어(7/12)가 있는 날은 낮 일정을 너무 빡빡하게 잡지 마세요.</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day at" name="guides">
+  <summary class="day-head">
+    <div class="day-num flag">🇦🇹</div>
+    <div class="day-headtext">
+      <div class="day-date">비엔나 · 잘츠부르크</div>
+      <div class="day-title">오스트리아</div>
+    </div>
+    <div class="day-city-tag tag-at">Wiener Linien</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌤️ 날씨 & 준비물</div>
+          <div class="tl-desc">비엔나 낮 25~28도·밤 14~16도, 잘츠부르크는 알프스 자락이라 좀 더 선선해요(낮 22~25도·밤 12~14도) — 일교차가 크니 저녁 외출엔 얇은 겉옷 하나 꼭 챙기세요. 잘츠부르크는 오스트리아에서도 비가 잦은 도시로 유명하니 우산 필수. 화폐는 유로(EUR)예요.</div>
+          
+        </div>
+        <div class="tl-item">
+          <div class="tl-title">🚊 대중교통 이용법</div>
+          <div class="tl-desc">비엔나: 1회권 디지털 3€/종이 3.2€ · 24시간 8€ · 48시간 14.1€ · 72시간 17.1€. 지하철역 자동판매기·담배가게(Tabak/Trafik)에서 종이 티켓을 사거나, <span class='hl'>WienMobil</span> 앱(비엔나 대중교통 공식 앱)에서 바로 구매해요.<br>잘츠부르크: 트램·지하철 없이 버스만 운행. 1회권 약 2.4€, 24시간권 약 4.7€. 정류장 자동판매기·담배가게에서 사거나 <span class='hl'>SalzburgMobil</span> 또는 <span class='hl'>Salzburg Verkehr</span> 앱에서 구매해요.</div>
+          <div class="tl-note">⚠️ 종이 티켓은 탑승 전 파란색 펀칭기에 넣어 날짜·시간을 찍어야 유효해요(비엔나·잘츠부르크 공통). 앱(WienMobil/SalzburgMobil 등) 티켓은 구매 시점부터 자동 유효라 펀칭 불필요. 잘츠부르크는 2025년 10월부터 버스 기사에게 직접 구매가 안 되니 반드시 탑승 '전'에 준비하세요. 사복 검표원이 불시 단속하니 미검표 상태로 타지 않도록 주의! 5일차 비엔나 투어 집결지(Schwedenplatz)에 발매기가 있으니 미리 사두세요.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-title">💡 현지 꿀팁</div>
+          <div class="tl-desc">비엔나는 자허토르테+멜랑쥬 커피로 카페 문화를 즐겨보세요(Café Central 등). 잘츠부르크는 모차르트쿠겔 초콜릿이 유명하고, 관광지 대부분이 도보권이에요. 7/14 저녁 콘서트가 있으니 그날 낮엔 무리하지 않는 걸 추천해요.</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="day cz" name="guides">
+  <summary class="day-head">
+    <div class="day-num flag">🇨🇿</div>
+    <div class="day-headtext">
+      <div class="day-date">프라하 · 체스키크룸로프</div>
+      <div class="day-title">체코</div>
+    </div>
+    <div class="day-city-tag tag-cz">PID</div>
+    <div class="chev">▾</div>
+  </summary>
+  <div class="day-body">
+    <div class="day-body-inner">
+      <div class="tl">
+        
+        <div class="tl-item">
+          <div class="tl-title">🌤️ 날씨 & 준비물</div>
+          <div class="tl-desc">낮 최고 약 25도, 밤엔 15도 안팎, 한 달에 비 오는 날이 12일 정도로 잦은 편이에요. 우산이나 얇은 우비를 챙기세요. 화폐는 코루나(CZK), 유로는 대부분 안 통하니 환전이 필요해요.</div>
+          
+        </div>
+        <div class="tl-item">
+          <div class="tl-title">🚊 대중교통 이용법 (PID, 2026년 신요금)</div>
+          <div class="tl-desc">30분권 39Kč(앱 36Kč) · 90분권 50Kč(앱 46Kč) · 24시간권 150Kč(앱 140Kč) · 72시간권 350Kč(앱 340Kč). 노란색 자동판매기·담배가게(Trafika)에서 종이 티켓을 사거나, <span class='hl'>PID Lítačka</span> 앱을 다운로드해서 구매해요. 캐리어 등 큰 짐은 짐표 25Kč 추가.</div>
+          <div class="tl-note">⚠️ 종이 티켓은 지하철 입구 또는 트램·버스 탑승 직후 노란색 펀칭기에 넣어 딱 한 번 찍어야 해요(두 번 찍으면 무효 처리). <span class='hl'>PID Lítačka</span> 앱 티켓은 활성화까지 1~3분 걸리니 탑승 전 미리 켜두세요. 미검표 적발 시 벌금 1,500Kč(현장 즉시 납부 시 1,200Kč). 체스키크룸로프는 도보로 충분하고 왕복은 예약된 셔틀을 이용하니 별도 교통권이 필요 없어요.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-title">💡 현지 꿀팁</div>
+          <div class="tl-desc">스비치코바·굴라시에 체코 맥주(필스너 우르켈 등) 추천 — 물보다 싸다는 말이 있을 정도예요. 트르들로(굴뚝빵)는 사실 프라하 관광용 간식이지만 맛은 좋아요. 까를교는 이른 아침이나 해질녘에 가면 사람이 적어 더 좋아요.</div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+  </div>
+
+  <footer>
+    (주)교원투어 여행이지 · 1588-0040<br>
+    호텔·기차·버스 바우처 기준으로 정리한 일정이며, 실제 현지 사정에 따라 시간이 변경될 수 있습니다.<br>
+    가이드/픽업 담당자 카카오톡 연락처는 사전에 친구추가 허용을 꼭 확인하세요.
+  </footer>
+</div>
+
+<!-- ===== App feature markup ===== -->
+<div class="app-modal-bg" id="itemModalBg">
+  <div class="app-modal">
+    <h3 id="modalTitle">일정 추가</h3>
+    <label>시간 (예: 14:00, 오후, 저녁)</label>
+    <input type="text" id="fTime" placeholder="선택 입력">
+    <label>제목</label>
+    <input type="text" id="fTitle" placeholder="예: 카페에서 휴식">
+    <label>메모</label>
+    <textarea id="fDesc" placeholder="선택 입력"></textarea>
+    <div class="modal-btns">
+      <button type="button" class="btn-cancel" id="btnCancel">취소</button>
+      <button type="button" class="btn-save" id="btnSave">저장</button>
+    </div>
+  </div>
+</div>
+<div class="photo-viewer" id="photoViewer">
+  <img id="pvImg" alt="">
+  <div class="pv-btns">
+    <button type="button" class="pv-del" id="pvDel">사진 삭제</button>
+    <button type="button" id="pvClose">닫기</button>
+  </div>
+</div>
+<input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+<input type="file" id="importInput" accept=".json,application/json" style="display:none">
+<div class="app-toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var LS_KEY = "trip_items_v1";
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function uuid(){ return "x" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- custom items storage (localStorage) ---------- */
+  function loadItems(){
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function persistItems(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(customItems)); }
+    catch(e){ toast("저장 실패: 저장공간을 확인하세요"); }
+  }
+  var customItems = loadItems(); // { dayKey: [{id,time,title,desc}] }
+
+  /* ---------- photo storage (IndexedDB) ---------- */
+  var dbPromise = null;
+  function getDB(){
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise(function(resolve, reject){
+      if (!window.indexedDB){ reject(new Error("no idb")); return; }
+      var req = indexedDB.open("tripApp", 1);
+      req.onupgradeneeded = function(e){
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains("photos")){
+          var st = db.createObjectStore("photos", { keyPath: "id" });
+          st.createIndex("itemId", "itemId", { unique: false });
+        }
+      };
+      req.onsuccess = function(e){ resolve(e.target.result); };
+      req.onerror = function(){ reject(req.error); };
+    });
+    return dbPromise;
+  }
+  function photosByItem(itemId){
+    return getDB().then(function(db){
+      return new Promise(function(resolve){
+        var out = [];
+        var idx = db.transaction("photos").objectStore("photos").index("itemId");
+        var cur = idx.openCursor(IDBKeyRange.only(itemId));
+        cur.onsuccess = function(e){
+          var c = e.target.result;
+          if (c){ out.push(c.value); c.continue(); } else resolve(out);
+        };
+        cur.onerror = function(){ resolve(out); };
+      });
+    }).catch(function(){ return []; });
+  }
+  function photosAll(){
+    return getDB().then(function(db){
+      return new Promise(function(resolve){
+        var out = [];
+        var cur = db.transaction("photos").objectStore("photos").openCursor();
+        cur.onsuccess = function(e){
+          var c = e.target.result;
+          if (c){ out.push(c.value); c.continue(); } else resolve(out);
+        };
+        cur.onerror = function(){ resolve(out); };
+      });
+    }).catch(function(){ return []; });
+  }
+  function photoPut(p){
+    return getDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction("photos", "readwrite");
+        tx.objectStore("photos").put(p);
+        tx.oncomplete = resolve; tx.onerror = function(){ reject(tx.error); };
+      });
+    });
+  }
+  function photoDelete(id){
+    return getDB().then(function(db){
+      return new Promise(function(resolve){
+        var tx = db.transaction("photos", "readwrite");
+        tx.objectStore("photos").delete(id);
+        tx.oncomplete = resolve; tx.onerror = resolve;
+      });
+    }).catch(function(){});
+  }
+  function photosClear(){
+    return getDB().then(function(db){
+      return new Promise(function(resolve){
+        var tx = db.transaction("photos", "readwrite");
+        tx.objectStore("photos").clear();
+        tx.oncomplete = resolve; tx.onerror = resolve;
+      });
+    }).catch(function(){});
+  }
+
+  /* ---------- image resize ---------- */
+  function resizeImage(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var MAX = 1400;
+        var w = img.width, h = img.height;
+        if (w > MAX || h > MAX){
+          var r = Math.min(MAX / w, MAX / h);
+          w = Math.round(w * r); h = Math.round(h * r);
+        }
+        var cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        resolve(cv.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("이미지를 읽을 수 없어요")); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- DOM: day mapping ---------- */
+  var dayEls = document.querySelectorAll('details.day[name="days"]');
+  var dayMap = {}; // dayKey -> {el, tl, key}
+  dayEls.forEach(function(el, i){
+    var key = "day" + (i + 1);
+    var tl = el.querySelector(".tl");
+    if (!tl) return;
+    dayMap[key] = { el: el, tl: tl };
+    // photo UI on original items
+    var originals = tl.querySelectorAll(".tl-item");
+    originals.forEach(function(item, j){
+      attachPhotoUI(item, key + "-o" + j, false, null, null);
+    });
+    // "+ 일정 추가" button
+    var inner = el.querySelector(".day-body-inner");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "add-item-btn";
+    btn.textContent = "＋ 일정 추가";
+    btn.addEventListener("click", function(){ openModal(key, null); });
+    inner.appendChild(btn);
+    renderCustomItems(key);
+  });
+
+  /* ---------- custom item rendering ---------- */
+  function renderCustomItems(dayKey){
+    var d = dayMap[dayKey];
+    if (!d) return;
+    d.tl.querySelectorAll(".tl-item.custom").forEach(function(n){ n.remove(); });
+    (customItems[dayKey] || []).forEach(function(it){
+      var node = document.createElement("div");
+      node.className = "tl-item custom";
+      var html = "";
+      if (it.time) html += '<div class="tl-time">' + esc(it.time) + '</div>';
+      html += '<div class="tl-title">' + esc(it.title) + '</div>';
+      if (it.desc) html += '<div class="tl-desc">' + esc(it.desc) + '</div>';
+      node.innerHTML = html;
+      d.tl.appendChild(node);
+      attachPhotoUI(node, it.id, true, dayKey, it);
+    });
+  }
+
+  /* ---------- photo & action UI per item ---------- */
+  function attachPhotoUI(itemEl, itemId, isCustom, dayKey, itemData){
+    var actions = document.createElement("div");
+    actions.className = "item-actions";
+    var pBtn = document.createElement("button");
+    pBtn.type = "button"; pBtn.className = "item-btn";
+    pBtn.textContent = "📷 사진";
+    pBtn.addEventListener("click", function(){
+      currentPhotoItem = itemId;
+      $("photoInput").value = "";
+      $("photoInput").click();
+    });
+    actions.appendChild(pBtn);
+    if (isCustom){
+      var eBtn = document.createElement("button");
+      eBtn.type = "button"; eBtn.className = "item-btn";
+      eBtn.textContent = "✏️ 수정";
+      eBtn.addEventListener("click", function(){ openModal(dayKey, itemData); });
+      actions.appendChild(eBtn);
+      var dBtn = document.createElement("button");
+      dBtn.type = "button"; dBtn.className = "item-btn danger";
+      dBtn.textContent = "삭제";
+      dBtn.addEventListener("click", function(){
+        if (!confirm("이 일정을 삭제할까요? (첨부한 사진도 함께 삭제됩니다)")) return;
+        customItems[dayKey] = (customItems[dayKey] || []).filter(function(x){ return x.id !== itemData.id; });
+        persistItems();
+        photosByItem(itemData.id).then(function(ps){
+          ps.forEach(function(p){ photoDelete(p.id); });
+        });
+        renderCustomItems(dayKey);
+        toast("일정을 삭제했어요");
+      });
+      actions.appendChild(dBtn);
+    }
+    var grid = document.createElement("div");
+    grid.className = "photo-grid";
+    grid.dataset.itemId = itemId;
+    itemEl.appendChild(actions);
+    itemEl.appendChild(grid);
+    renderPhotos(itemId);
+  }
+
+  function renderPhotos(itemId){
+    var grids = document.querySelectorAll('.photo-grid[data-item-id="' + itemId + '"]');
+    if (!grids.length) return;
+    photosByItem(itemId).then(function(ps){
+      grids.forEach(function(grid){
+        grid.innerHTML = "";
+        ps.sort(function(a,b){ return (a.ts||0) - (b.ts||0); });
+        ps.forEach(function(p){
+          var im = document.createElement("img");
+          im.src = p.data;
+          im.alt = "첨부 사진";
+          im.addEventListener("click", function(){ openViewer(p); });
+          grid.appendChild(im);
+        });
+      });
+    });
+  }
+
+  /* ---------- photo input ---------- */
+  var currentPhotoItem = null;
+  $("photoInput").addEventListener("change", function(){
+    var files = Array.prototype.slice.call(this.files || []);
+    if (!files.length || !currentPhotoItem) return;
+    var itemId = currentPhotoItem;
+    var chain = Promise.resolve();
+    files.forEach(function(f){
+      chain = chain.then(function(){
+        return resizeImage(f).then(function(data){
+          return photoPut({ id: uuid(), itemId: itemId, data: data, ts: Date.now() });
+        });
+      });
+    });
+    chain.then(function(){
+      renderPhotos(itemId);
+      toast("사진 " + files.length + "장을 추가했어요");
+    }).catch(function(){
+      toast("사진 저장에 실패했어요");
+    });
+  });
+
+  /* ---------- photo viewer ---------- */
+  var viewerPhoto = null;
+  function openViewer(p){
+    viewerPhoto = p;
+    $("pvImg").src = p.data;
+    $("photoViewer").classList.add("show");
+  }
+  $("pvClose").addEventListener("click", function(){
+    $("photoViewer").classList.remove("show");
+    $("pvImg").src = "";
+  });
+  $("pvDel").addEventListener("click", function(){
+    if (!viewerPhoto) return;
+    if (!confirm("이 사진을 삭제할까요?")) return;
+    var itemId = viewerPhoto.itemId;
+    photoDelete(viewerPhoto.id).then(function(){
+      $("photoViewer").classList.remove("show");
+      $("pvImg").src = "";
+      renderPhotos(itemId);
+      toast("사진을 삭제했어요");
+    });
+  });
+
+  /* ---------- add/edit modal ---------- */
+  var modalDay = null, modalEditing = null;
+  function openModal(dayKey, item){
+    modalDay = dayKey; modalEditing = item;
+    $("modalTitle").textContent = item ? "일정 수정" : "일정 추가";
+    $("fTime").value = item ? (item.time || "") : "";
+    $("fTitle").value = item ? (item.title || "") : "";
+    $("fDesc").value = item ? (item.desc || "") : "";
+    $("itemModalBg").classList.add("show");
+    setTimeout(function(){ $("fTitle").focus(); }, 100);
+  }
+  function closeModal(){ $("itemModalBg").classList.remove("show"); }
+  $("btnCancel").addEventListener("click", closeModal);
+  $("itemModalBg").addEventListener("click", function(e){
+    if (e.target === this) closeModal();
+  });
+  $("btnSave").addEventListener("click", function(){
+    var title = $("fTitle").value.trim();
+    if (!title){ toast("제목을 입력해주세요"); $("fTitle").focus(); return; }
+    var time = $("fTime").value.trim();
+    var desc = $("fDesc").value.trim();
+    if (!customItems[modalDay]) customItems[modalDay] = [];
+    if (modalEditing){
+      var t = customItems[modalDay].find(function(x){ return x.id === modalEditing.id; });
+      if (t){ t.time = time; t.title = title; t.desc = desc; }
+      toast("일정을 수정했어요");
+    } else {
+      customItems[modalDay].push({ id: uuid(), time: time, title: title, desc: desc });
+      toast("일정을 추가했어요");
+    }
+    persistItems();
+    renderCustomItems(modalDay);
+    closeModal();
+  });
+
+  /* ---------- backup / restore ---------- */
+  var footer = document.querySelector("footer");
+  var backupRow = document.createElement("div");
+  backupRow.className = "backup-row";
+  var expBtn = document.createElement("button");
+  expBtn.type = "button"; expBtn.textContent = "⬇️ 내 기록 백업 (파일 저장)";
+  var impBtn = document.createElement("button");
+  impBtn.type = "button"; impBtn.textContent = "⬆️ 백업 불러오기";
+  backupRow.appendChild(expBtn); backupRow.appendChild(impBtn);
+  footer.parentNode.insertBefore(backupRow, footer);
+
+  expBtn.addEventListener("click", function(){
+    photosAll().then(function(ps){
+      var payload = { v: 1, exported: new Date().toISOString(), items: customItems, photos: ps };
+      var blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "동유럽여행_백업.json";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      toast("백업 파일을 저장했어요");
+    });
+  });
+  impBtn.addEventListener("click", function(){
+    $("importInput").value = "";
+    $("importInput").click();
+  });
+  $("importInput").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(reader.result);
+        if (!data || typeof data.items !== "object") throw new Error("bad");
+        customItems = data.items || {};
+        persistItems();
+        photosClear().then(function(){
+          var chain = Promise.resolve();
+          (data.photos || []).forEach(function(p){
+            if (p && p.id && p.itemId && p.data) chain = chain.then(function(){ return photoPut(p); });
+          });
+          return chain;
+        }).then(function(){
+          Object.keys(dayMap).forEach(renderCustomItems);
+          document.querySelectorAll(".photo-grid").forEach(function(g){ renderPhotos(g.dataset.itemId); });
+          toast("백업을 불러왔어요");
+        });
+      } catch(e){
+        toast("백업 파일을 읽을 수 없어요");
+      }
+    };
+    reader.readAsText(f);
+  });
+
+  /* ---------- storage availability check ---------- */
+  try {
+    localStorage.setItem("__t", "1"); localStorage.removeItem("__t");
+  } catch(e){
+    toast("⚠️ 이 화면에선 저장이 안 돼요 — Safari나 브라우저 앱으로 열어주세요");
+  }
+  if (navigator.storage && navigator.storage.persist){
+    navigator.storage.persist().catch(function(){});
+  }
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+</script>
+
+</body>
+</html>
